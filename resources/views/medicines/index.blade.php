@@ -59,9 +59,9 @@
                                 <th scope="col">Type</th>
                                 <th scope="col">Availability</th>
                                 <th scope="col">Expiry Date</th>
-                                @auth
+                                @can('create', App\Models\Medicine::class)
                                 <th scope="col">Action</th>
-                                @endauth
+                                @endcan
 
                             </tr>
                         </thead>
@@ -89,7 +89,7 @@
                                         </span>
                                     </td>
                                     <td>{{ $medicine['expiry_date'] }}</td>
-                                  @auth
+                                 
                                     <td>
                                        @can('update', $medicine)
                                         <a class="btn btn-sm btn-outline-primary" href="{{ route('medicines.edit', $medicine) }}">Edit</a>
@@ -103,7 +103,7 @@
                                         </form>
                                         @endcan
                                     </td>
-                                 @endauth
+                               
 
                                 </tr>
                             @empty
