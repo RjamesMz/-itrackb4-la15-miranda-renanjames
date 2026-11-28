@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use App\Models\Medicine;
 use App\Models\Type;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Gate;
 
 
 class MedicineController extends Controller
@@ -44,8 +45,11 @@ class MedicineController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Medicine::class);
+
         $types = Type::all();
         return view('medicines.create', compact('types'));
+   
     }
 
     /**
@@ -53,6 +57,8 @@ class MedicineController extends Controller
      */
     public function store(Request $request)
     {
+        Gate::authorize('create', Medicine::class);
+
         $validated = $request->validate([
             'name' => 'required|max:100',
             'stock' => 'required|integer|min:1',
@@ -81,6 +87,8 @@ class MedicineController extends Controller
      */
     public function edit(Medicine $medicine)
     {
+        Gate::authorize('update', $medicine);
+
         $types = Type::all();
         return view('medicines.edit', compact('medicine', 'types'));
     }
@@ -90,6 +98,8 @@ class MedicineController extends Controller
      */
     public function update(Request $request, Medicine $medicine)
     {
+        Gate::authorize('update', $medicine);
+
          $validated = $request->validate([
             'name' => 'required|max:100',
             'stock' => 'required|integer|min:1',
@@ -108,9 +118,6 @@ class MedicineController extends Controller
         return redirect()->route('medicines.index')
             ->with('success', 'Medicine updated successfully');
 
-
-
-
     }
 
     /**
@@ -118,6 +125,8 @@ class MedicineController extends Controller
      */
     public function destroy(Medicine $medicine)
     {
+        Gate::authorize('destroy', $medicine);
+
 
     abort_if($medicine->type->medicines()->count() === 1, 403);
 
