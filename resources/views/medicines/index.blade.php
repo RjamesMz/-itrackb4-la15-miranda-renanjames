@@ -8,6 +8,7 @@
         <div class="card shadow-sm border-0">
             <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
                 <h4 class="mb-0">Medicines</h4>
+
                 <span class="badge bg-light text-primary rounded-pill">{{ count($medicines) }} items</span>
             </div>
 
@@ -41,11 +42,11 @@
                         <a href="{{ route('medicines.index') }}">Clear</a>
                     </form>
 
-                    @auth
+                   @can('create', App\Models\Medicine::class)
                     <a href="{{ route('medicines.create')}}" class="btn btn-success">
                             <i class="bi bi-plus-lg me-1"></i>Add Medicine
                         </a>
-                    @endauth
+                  @endcan
                 </div>
 
                 <div class="table-responsive">
@@ -88,18 +89,21 @@
                                         </span>
                                     </td>
                                     <td>{{ $medicine['expiry_date'] }}</td>
-                                    @auth
+                                  @auth
                                     <td>
+                                       @can('update', $medicine)
                                         <a class="btn btn-sm btn-outline-primary" href="{{ route('medicines.edit', $medicine) }}">Edit</a>
+                                       @endcan
+                                        
+                                       @can('delete', $medicine)
                                         <form method="POST" onsubmit="return confirm('Are you Sure?');" action="{{ route('medicines.destroy', $medicine) }}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                                         </form>
-
-
+                                        @endcan
                                     </td>
-                                    @endauth
+                                 @endauth
 
                                 </tr>
                             @empty
@@ -116,4 +120,9 @@
         </div>
     </div>
     {{$medicines->links()}}
+
+    @cannot('create', App\Models\Medicine::class)
+        <p class="text-muted small">You are viewing this list in read-only mode.</p>
+    @endcannot
+
 @endsection
